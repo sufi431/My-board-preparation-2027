@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b65">
+<meta name="description" content="BSEB Class 10 Board Preparation Planner 2027">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>My Board Prep 2027</title>
+<style>
+:root{--navy:#173b65;--blue:#245b91;--bg:#f3f6fa;--card:#fff;--ink:#182536;--muted:#64748b;--line:#e2e8f0;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--navy);color:white;padding:22px 18px 18px;border-radius:0 0 22px 22px}
+header h1{font-size:22px;margin:0 0 4px}header p{margin:0;color:#d7e6f7;font-size:13px}
+.stats{display:flex;gap:10px;margin-top:18px}.stat{background:#ffffff18;border:1px solid #ffffff25;border-radius:12px;padding:10px 12px;flex:1}.stat small{display:block;color:#d7e6f7}.stat b{font-size:22px}
+nav{display:flex;gap:7px;padding:13px 12px;overflow:auto;position:sticky;top:0;background:var(--bg);z-index:3}
+nav button{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 13px;border-radius:20px;white-space:nowrap;font-weight:600}
+nav button.active{background:var(--navy);color:white;border-color:var(--navy)}
+main{padding:0 13px 28px;max-width:720px;margin:auto}.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin:0 0 12px;box-shadow:0 2px 8px #172b4408}
+h2{font-size:18px;margin:4px 0 12px}h3{font-size:15px;margin:0 0 10px}
+.muted{color:var(--muted);font-size:13px}.progress{height:9px;background:#e8edf3;border-radius:20px;overflow:hidden;margin:9px 0}.bar{height:100%;background:var(--green);width:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.subject{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+select,button,input{font:inherit}select{border:1px solid var(--line);background:white;border-radius:10px;padding:10px;width:100%;margin:4px 0 12px}
+label.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}label.task:last-child{border:0}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);flex-shrink:0;margin-top:1px}
+.pill{font-size:12px;background:#edf4fb;color:var(--blue);padding:4px 8px;border-radius:20px}
+.item{padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+button.action{background:var(--navy);color:white;border:0;border-radius:10px;padding:10px 13px;font-weight:600}
+button.light{background:white;color:var(--navy);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>MY BOARD PREP 2027</h1>
+  <p>Bihar Board · Class 10 · English Medium</p>
+  <div class="stats">
+    <div class="stat"><small>Target</small><b>70%+</b></div>
+    <div class="stat"><small>Daily study</small><b>3 hrs</b></div>
+    <div class="stat"><small>Exam countdown</small><b id="countdown">—</b></div>
+  </div>
+</header>
+<nav id="nav">
+  <button class="active" data-tab="home">Dashboard</button>
+  <button data-tab="syllabus">Syllabus</button>
+  <button data-tab="timetable">Timetable</button>
+  <button data-tab="revision">Revision</button>
+</nav>
+<main>
+<section id="home" class="panel active">
+  <div class="card">
+    <div class="row"><h2>Overall syllabus</h2><b id="percent">0%</b></div>
+    <div class="progress"><div class="bar" id="overallbar"></div></div>
+    <p class="muted" id="chaptercount">0 chapters completed</p>
+  </div>
+  <div class="card"><h2>Today's checklist</h2><div id="daily"></div><div class="row"><span class="muted" id="dailycount">0/5 completed</span><button class="light" id="resetdaily">Reset today</button></div></div>
+  <div class="card"><h3>Today's reminder</h3><p class="muted">Maths is your priority. Practise every day, starting with basic calculations and solved examples.</p></div>
+</section>
+<section id="syllabus" class="panel">
+  <div class="card">
+    <h2>Chapter tracker</h2><p class="muted">Tick a chapter after studying and practising it. Your progress is saved on this device.</p>
+    <select id="subjectSelect"></select>
+    <div class="row"><h3 id="subjectTitle">Mathematics</h3><span class="pill" id="subjectCount"></span></div>
+    <div id="chapters"></div>
+  </div>
+</section>
+<section id="timetable" class="panel">
+  <div class="card"><h2>Daily timetable · 180 minutes</h2><div id="schedule"></div></div>
+  <div class="card"><h3>Weekly Social Science rotation</h3>
+    <table><tr><th>Day</th><th>Subject</th></tr>
+    <tr><td>Monday</td><td>History</td></tr><tr><td>Tuesday</td><td>Geography</td></tr><tr><td>Wednesday</td><td>Political Science</td></tr><tr><td>Thursday</td><td>Economics</td></tr><tr><td>Friday</td><td>History</td></tr><tr><td>Saturday</td><td>Geography</td></tr><tr><td>Sunday</td><td>Revision test</td></tr></table>
+  </div>
+</section>
+<section id="revision" class="panel">
+  <div class="card"><h2>Weekly revision tracker</h2><p class="muted">Tick each task when finished. Reset at the start of a new week.</p><div id="revisiontasks"></div><div class="row"><span class="muted" id="revisioncount">0/7 done</span><button class="light" id="resetrevision">Reset week</button></div></div>
+  <div class="card"><h3>Revision rule</h3><p class="muted">Review a topic after 1 day, again after 3 days, and once more after 7 days. Use model papers for timed practice.</p></div>
+  <div class="card"><h3>Important note</h3><p class="muted">This is a study tracker, not an official BSEB syllabus document. Confirm the final chapter list, language subjects and exam timetable with BSEB/school materials.</p></div>
+</section>
+</main>
+<footer>MY BOARD PREP 2027 · Progress stored locally on this device</footer>
+<script>
+const syllabus={
+"Mathematics":["Real Numbers","Polynomials","Pair of Linear Equations in Two Variables","Quadratic Equations","Arithmetic Progressions","Triangles","Coordinate Geometry","Introduction to Trigonometry","Some Applications of Trigonometry","Circles","Constructions","Areas Related to Circles","Surface Areas and Volumes","Statistics","Probability"],
+"Science":["Chemical Reactions and Equations","Acids, Bases and Salts","Metals and Non-metals","Carbon and Its Compounds","Periodic Classification of Elements","Life Processes","Control and Coordination","How Do Organisms Reproduce?","Heredity","Light – Reflection and Refraction","Human Eye and Colourful World","Electricity","Magnetic Effects of Electric Current","Sources of Energy","Our Environment","Management of Natural Resources"],
+"Social Science":["History: Nationalism in India","History: Economy and Livelihood","History: Urbanisation and Urban Life","History: Trade and Globalisation","Geography: Resources and Utilisation","Geography: Agriculture","Geography: Manufacturing Industries","Geography: Transport and Communication","Political Science: Democracy","Political Science: Power Sharing","Economics: Money and Credit","Economics: National Income","Economics: Globalisation","Disaster Management"],
+"English":["Prose","Poetry","Grammar – Tenses","Grammar – Voice","Grammar – Narration","Grammar – Prepositions","Reading Comprehension","Letter Writing","Paragraph Writing"],
+"Hindi":["Prescribed Prose","Prescribed Poetry","Grammar","Unseen Passage","Essay Writing","Letter Writing"]
+};
+const dailyTasks=["Mathematics – 60 minutes","Science – 45 minutes","Social Science – 35 minutes","English / Language – 25 minutes","Revision – 15 minutes"];
+const schedule=[["Mathematics","Concepts + practice","60 min"],["Science","Theory + diagrams","45 min"],["Social Science","Reading + written answers","35 min"],["English / Language","Grammar + writing","25 min"],["Revision","Recall today's lessons","15 min"]];
+const revisionTasks=["Revise Maths formulas","Solve 15 Maths questions","Revise Science diagrams","Practise Science questions","Write 5 SST answers","Practise English grammar","Attempt one timed test"];
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let done=load("bseb_done",{}),daily=load("bseb_daily",{}),revision=load("bseb_revision",[]);
+const today=new Date().toISOString().slice(0,10);
+if(daily.date!==today) daily={date:today,items:[]};
+const $=id=>document.getElementById(id);
+function renderDaily(){ $("daily").innerHTML=dailyTasks.map((t,i)=>`<label class="task"><input type="checkbox" data-daily="${i}" ${daily.items.includes(i)?"checked":""}><span>${t}</span></label>`).join("");$("dailycount").textContent=`${daily.items.length}/5 completed`;document.querySelectorAll("[data-daily]").forEach(x=>x.onchange=()=>{let i=+x.dataset.daily;daily.items=x.checked?[...daily.items,i]:daily.items.filter(n=>n!==i);save("bseb_daily",daily);renderDaily()})}
+function renderSubjects(){ $("subjectSelect").innerHTML=Object.keys(syllabus).map(s=>`<option>${s}</option>`).join("");renderChapters()}
+function renderChapters(){let s=$("subjectSelect").value,arr=syllabus[s];$("subjectTitle").textContent=s;$("subjectCount").textContent=`${arr.filter((_,i)=>done[s+"-"+i]).length}/${arr.length} done`;$("chapters").innerHTML=arr.map((c,i)=>`<label class="task"><input type="checkbox" data-chapter="${i}" ${done[s+"-"+i]?"checked":""}><span>${i+1}. ${c}</span></label>`).join("");document.querySelectorAll("[data-chapter]").forEach(x=>x.onchange=()=>{let k=s+"-"+x.dataset.chapter;done[k]=x.checked;save("bseb_done",done);renderChapters();renderOverall()})}
+function renderOverall(){let total=Object.values(syllabus).reduce((a,b)=>a+b.length,0),n=Object.keys(done).filter(k=>done[k]).length,p=Math.round(n/total*100);$("percent").textContent=p+"%";$("overallbar").style.width=p+"%";$("chaptercount").textContent=`${n} of ${total} chapters completed`}
+function renderSchedule(){$("schedule").innerHTML=schedule.map(([a,b,c])=>`<div class="item row"><div><b>${a}</b><div class="muted">${b}</div></div><span class="pill">${c}</span></div>`).join("")}
+function renderRevision(){$("revisiontasks").innerHTML=revisionTasks.map((t,i)=>`<label class="task"><input type="checkbox" data-revision="${i}" ${revision.includes(i)?"checked":""}><span>${t}</span></label>`).join("");$("revisioncount").textContent=`${revision.length}/7 done`;document.querySelectorAll("[data-revision]").forEach(x=>x.onchange=()=>{let i=+x.dataset.revision;revision=x.checked?[...revision,i]:revision.filter(n=>n!==i);save("bseb_revision",revision);renderRevision()})}
+$("nav").addEventListener("click",e=>{let b=e.target.closest("button[data-tab]");if(!b)return;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))});
+$("subjectSelect").onchange=renderChapters;
+$("resetdaily").onclick=()=>{daily.items=[];save("bseb_daily",daily);renderDaily()};
+$("resetrevision").onclick=()=>{revision=[];save("bseb_revision",revision);renderRevision()};
+let exam=new Date("2027-02-17T00:00:00+05:30"),days=Math.max(0,Math.ceil((exam-new Date())/86400000));$("countdown").textContent=days+" days";
+renderDaily();renderSubjects();renderOverall();renderSchedule();renderRevision();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
